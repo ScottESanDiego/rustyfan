@@ -25,7 +25,11 @@ rpm_spec = "nct6799/fan7"
 correlation_file = "/etc/rustyfan/cpu_fan_correlation.json"
 min_rpm = 500
 max_rpm = 2200
+# Omit fail_safe_pwm to use full duty (255). An RPM recovery probe can exceed it.
 fail_safe_pwm = 200
+# Use "off" to control from sensors without a tachometer. It ignores
+# min_expected_rpm. Calibration still needs RPM.
+rpm_health = "monitor"
 min_expected_rpm = 400
 
 [[fans]]

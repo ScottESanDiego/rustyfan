@@ -12,8 +12,7 @@ command_args="--config /etc/rustyfan/config.toml"
 # PID file location
 pidfile="/run/${RC_SVCNAME}.pid"
 
-# User and group to run as (rustyfan needs hardware access, often root)
-# If you've set up specific permissions (e.g., udev rules), you might change this.
+# rustyfan uses root-owned PWM and calibration locks under /run/rustyfan.
 command_user="root"
 command_group="root"
 
@@ -53,7 +52,7 @@ checkconfig() {
 
     # Validate schema and hwmon paths without taking PWM control.
     if [ -n "${config_path}" ]; then
-        ${command} --config "${config_path}" --validate-only >/dev/null 2>&1
+        "${command}" --config "${config_path}" --validate-only >/dev/null
         if [ $? -ne 0 ]; then
             eerror "rustyfan configuration validation failed for ${config_path}."
             return 1
@@ -92,7 +91,7 @@ stop() {
 
     # Stop the daemon using start-stop-daemon
     # --pidfile: Use the PID file to identify the process
-    start-stop-daemon --stop --quiet --pidfile "${pidfile}"
+    start-stop-daemon --stop --quiet --retry=TERM/10/KILL/5 --pidfile "${pidfile}"
 
     eend $? "Failed to stop ${RC_SVCNAME}"
 }

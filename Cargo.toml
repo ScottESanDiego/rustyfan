@@ -1,16 +1,16 @@
 [package]
 name = "rustyfan"
-version = "1.0.0"
-edition = "2021"
-rust-version = "1.94"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.100.0"
 
 [dependencies]
-clap = { version = "4.6", features = ["derive"] }
-serde = { version = "1.0", features = ["derive"] } # Add serde
-serde_json = "1.0"
-ctrlc = "3.5"
-toml = "1.0"
-directories = "6.0"
-nix = { version = "0.31", features = ["user"] }
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+clap = { version = "4.6.10", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.156"
+ctrlc = { version = "3.5.4", features = ["termination"] }
+toml = "1.2.3"
+directories = "6.0.0"
+nix = { version = "0.32.0", features = ["user", "fs"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
